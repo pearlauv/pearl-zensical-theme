@@ -11,6 +11,7 @@ import threading
 import unittest
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from itertools import pairwise
 from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
@@ -150,6 +151,23 @@ class ThemeTests(unittest.TestCase):
             region = page.locator(selector)
             expect(region.locator("span[data-pearl-docs-root]")).to_have_text("Docs")
             expect(region.get_by_role("link", name="Docs", exact=True)).to_have_count(0)
+        brand = page.locator(".pearl-brand")
+        marks = brand.locator(".pearl-divider")
+        boxes = [
+            self.bounds(item)
+            for item in (
+                brand.locator("[data-md-component=logo]"),
+                marks.nth(0),
+                brand.locator("[data-pearl-docs-root]"),
+                marks.nth(1),
+                brand.locator("[data-pearl-project]"),
+            )
+        ]
+        gaps = [
+            right["x"] - left["x"] - left["width"] for left, right in pairwise(boxes)
+        ]
+        for gap in gaps[1:]:
+            self.assertAlmostEqual(gap, gaps[0], delta=0.5)
         expect(page.locator(".pearl-path a")).to_have_js_property("href", self.url)
         expect(page.locator("[data-pearl-search]")).to_have_count(1)
         families = page.evaluate(
