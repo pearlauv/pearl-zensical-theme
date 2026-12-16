@@ -1,0 +1,23 @@
+<header id="pearl-top" class="pearl-head">
+  <div class="pearl-row">
+    <div class="pearl-brand">
+      <a href="{{ home | url }}" aria-label="{{ config.site_name | e }} home" data-md-component="logo">
+        {% if pearl.show_mit is not false %}
+          <img width="44" height="24" src="{{ 'assets/pearl/mit.svg' | url }}" alt="MIT">
+        {% endif %}
+        <b>{{ pearl.brand | d('PEARL') | e }}</b>
+      </a>
+      <span class="pearl-docs"><span class="pearl-divider">/</span> <span data-pearl-docs-root>Docs</span></span>
+      <span class="pearl-divider">/</span>
+      <span data-pearl-project>{{ config.site_name | e }}</span>
+    </div>
+    {% if "search" in config.plugins and (config.plugins.search | attr("config")).enabled %}
+      <div class="md-search" data-md-component="search" data-pearl-search role="dialog" aria-label="{{ lang.t('search') }}">
+        <button class="md-search__button" type="button" aria-label="Search {{ config.site_name | e }}">
+          {% include ".icons/lucide/search.svg" %}
+          <span>Search {{ config.site_name | e }}</span><kbd>/</kbd>
+        </button>
+      </div>
+    {% endif %}
+  </div>
+</header>

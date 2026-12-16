@@ -1,0 +1,63 @@
+{% macro chapters(items) %}
+  <ul>
+    {% for item in items %}
+      <li>
+        {% if item.children %}
+          <span class="pearl-label">{{ item.title | e }}</span>
+          {{ chapters(item.children) }}
+        {% else %}
+          <a href="{{ item.url | url }}" aria-current="{{ 'page' if item.active else 'false' }}">{{ item.title | e }}</a>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+{% endmacro %}
+
+{% set section = nav.items | selectattr("active") | first %}
+{% set show_chapters = section and section.children and "navigation" not in hidden %}
+{% macro chapter_menu() %}
+  <nav class="pearl-index" aria-label="Chapters">
+    {{ chapters([section]) }}
+  </nav>
+{% endmacro %}
+
+{% macro headings(items) %}
+  <ul>
+    {% for item in items %}
+      <li>
+        <a href="{{ item.url | e }}">{{ item.title | striptags | e }}</a>
+        {% if item.children %}{{ headings(item.children) }}{% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+{% endmacro %}
+
+{% set toc = page.toc %}
+{% if toc and (toc | first).level == 1 %}
+  {% set toc = (toc | first).children %}
+{% endif %}
+{% macro outline() %}
+  {% if toc and "toc" not in hidden %}
+    <nav class="pearl-outline" aria-label="On this page">
+      <span class="pearl-label">On this page</span>
+      {{ headings(toc) }}
+    </nav>
+  {% endif %}
+{% endmacro %}
+
+{% if show_chapters %}
+  <aside class="pearl-left">{{ chapter_menu() }}</aside>
+{% endif %}
+<aside class="pearl-right">{{ outline() }}</aside>
+
+<dialog id="pearl-drawer" aria-label="Documentation navigation">
+  <div class="pearl-drawer-bar">
+    <span data-pearl-project>{{ config.site_name | e }}</span>
+    <form method="dialog">
+      <button type="submit" aria-label="Close navigation">{% include ".icons/lucide/x.svg" %}</button>
+    </form>
+  </div>
+  {% if show_chapters %}{{ chapter_menu() }}{% endif %}
+  {{ outline() }}
+  {{ website_link() }}
+</dialog>

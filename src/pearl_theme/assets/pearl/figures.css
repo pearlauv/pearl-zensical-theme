@@ -1,0 +1,100 @@
+/* Only suppress optional downloads, never the primary link of a PDF figure. */
+[data-figure-downloads="hidden"] figure.typst :is(figcaption, .typst-downloads) a[download] {
+  display: none;
+}
+
+/* Reserve the final figure layout even when JavaScript loads slowly. */
+@media screen and (scripting: enabled) {
+  [data-figure-downloads="overlay"] figure.typst:has(img) :is(figcaption, .typst-downloads) a[download] {
+    display: none;
+  }
+}
+.pearl-picture {
+  --action-size: 36px;
+  --inset: 8px;
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: middle;
+}
+figure.typst > .pearl-picture { display: block; width: fit-content; margin: auto; }
+.pearl-picture > a.glightbox,
+.pearl-picture > a.glightbox img { display: block; cursor: zoom-in; }
+.pearl-picture .pearl-figure-action {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  top: var(--inset);
+  right: var(--inset);
+  width: var(--action-size);
+  height: var(--action-size);
+  border: 1px solid var(--pearl-rule);
+  border-radius: 8px;
+  color: var(--pearl-ink);
+  background: white;
+  box-shadow: 0 2px 8px #071e2a21;
+  cursor: pointer;
+  padding: 0;
+}
+.pearl-picture:has(.pearl-download) .pearl-expand {
+  right: calc(var(--inset) + var(--action-size) + 6px);
+}
+.pearl-figure-action svg { width: 18px; height: 18px; }
+.pearl-figure-action:is(:hover, [aria-expanded=true]),
+.glightbox:focus-visible .pearl-expand {
+  background: #edf7f7;
+  border-color: var(--pearl-teal);
+  color: var(--pearl-teal);
+}
+.pearl-downloads:not([hidden]) {
+  display: grid;
+  position: absolute;
+  z-index: 2;
+  top: calc(var(--inset) + var(--action-size) + 6px);
+  right: var(--inset);
+  padding: 5px;
+  border: 1px solid var(--pearl-rule);
+  border-radius: 10px;
+  background: white;
+  box-shadow: 0 5px 20px #071e2a26;
+  min-width: 172px;
+  max-width: calc(100vw - 32px);
+  text-align: left;
+}
+.md-content figure.typst .pearl-downloads a[download] {
+  padding: 9px 12px;
+  margin: 0;
+  border-radius: 6px;
+  font: 500 14px/22px Geist, system-ui, sans-serif;
+  color: var(--pearl-ink);
+  text-decoration: none;
+}
+.md-content figure.typst .pearl-downloads a[download]:is(:hover,:focus-visible) {
+  color: var(--pearl-teal);
+  background: #edf7f7;
+}
+
+@media (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) {
+  .pearl-picture:not(:hover,:focus-within,:has([aria-expanded=true])) .pearl-figure-action {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+/* A persistent touch control must not mask a diagram's edge labels. */
+@media (hover: none), (any-pointer: coarse) {
+  .pearl-picture {
+    --action-size: 44px;
+    --inset: 0px;
+    padding-top: 50px;
+  }
+  @media (scripting: enabled) {
+    figure.typst:has(> a.glightbox),
+    [data-figure-downloads="overlay"] figure.typst:has(> img):has(a[download]) {
+      padding-top: 50px;
+    }
+  }
+}
+@media print {
+  .pearl-picture { padding: 0; }
+  .pearl-picture .pearl-figure-action, .pearl-picture .pearl-downloads { display: none; }
+}

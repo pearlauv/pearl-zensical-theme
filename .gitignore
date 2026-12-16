@@ -1,0 +1,8 @@
+.venv/
+.artifacts/
+.ruff_cache/
+__pycache__/
+*.py[cod]
+dist/
+example/.cache/
+example/site/

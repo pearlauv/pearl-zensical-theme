@@ -1,0 +1,129 @@
+.pearl-footer {
+  background: #061a26;
+  color: white;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: -.012em;
+  overflow-wrap: anywhere;
+}
+
+/* Inset the panel only when the desktop row has at least 24px on each side. */
+@media (min-width: 1488px) {
+  .pearl-footer {
+    width: var(--pearl-max);
+    margin: 30px auto 20px;
+    border-radius: 12px;
+  }
+
+  /* End the fade at the content edge, before the footer's white margin. */
+  .md-main .pearl-left {
+    background-image: linear-gradient(to top, white, transparent 72px);
+    border-image: linear-gradient(to top, transparent, var(--pearl-rule) 72px) 1;
+  }
+}
+
+.pearl-footer .pearl-row {
+  display: grid;
+  grid-template-columns: 224px minmax(0, 410px) clamp(172px, 16vw, 208px) 46px;
+  justify-content: space-between;
+  align-items: start;
+  column-gap: 24px;
+  padding: 41px min(5vw, 72px) 0;
+}
+
+.pearl-mit { padding-top: 9px; }
+.pearl-mit img { display: block; max-width: 100%; height: auto; }
+.pearl-lab {
+  display: grid;
+  justify-items: start;
+  padding-top: 5px;
+  line-height: 26px;
+  color: #dbe8eb;
+}
+
+/* Projects without the MIT mark use its space for the affiliation. */
+.pearl-lab:first-child { grid-column: span 2; }
+.pearl-lab a:first-child {
+  margin-bottom: 6px;
+  color: white;
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 500;
+  letter-spacing: -.024em;
+}
+
+.pearl-lab address { font-style: normal; white-space: pre-line; }
+
+.pearl-contact a, .pearl-legal a {
+  align-items: center;
+  letter-spacing: -.011em;
+}
+
+.pearl-contact a {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 36px;
+  font-weight: 500;
+}
+
+.pearl-contact a svg {
+  flex: none;
+  width: 18px;
+  stroke-width: 1.7;
+}
+
+.pearl-top {
+  width: 46px;
+  height: 46px;
+  border: 1px solid #ffffff8c;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+
+.pearl-top svg { width: 22px; stroke-width: 1.7; }
+.pearl-top:is(:hover, :focus-visible) {
+  color: var(--pearl-lime);
+  border-color: currentColor;
+}
+
+.pearl-legal {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  column-gap: 40px;
+  margin-top: 36px;
+  border-top: 1px solid #ffffff3d;
+  padding-block: 20px;
+  color: #a7bec7;
+}
+
+.pearl-legal small { flex: 1 1 0; min-width: 0; font-size: inherit; text-wrap: balance; }
+.pearl-legal [data-pearl-years] { white-space: nowrap; }
+.pearl-legal a { display: inline-flex; min-height: 40px; color: #dbe8eb; }
+.pearl-legal a:is(:hover, :focus-visible) { color: white; }
+
+@media (max-width: 940px) {
+  .pearl-footer { font-size: 15px; line-height: 22px; }
+  .pearl-footer .pearl-row {
+    grid-template-columns: minmax(0, 1fr) 46px;
+    padding: 29px 24px 24px;
+  }
+  .pearl-mit { padding: 0; align-self: center; }
+  .pearl-mit img { width: 184px; }
+  .pearl-top { grid-area: 1 / 2; }
+  .pearl-lab, .pearl-contact { grid-column: 1 / -1; }
+  .pearl-lab { padding: 26px 0 22px; line-height: 24px; }
+  .pearl-lab:first-child { grid-column: 1; padding-top: 0; }
+  .pearl-lab a:first-child { font-size: 18px; }
+  .pearl-contact a, .pearl-legal a { min-height: 44px; }
+  .pearl-legal { column-gap: 32px; margin-top: 16px; padding-block: 14px 0; }
+}
+
+@media (max-width: 700px) {
+  .pearl-legal > a { margin-left: auto; }
+  .pearl-legal small { flex-basis: 100%; font-size: 14px; margin-bottom: 4px; }
+}

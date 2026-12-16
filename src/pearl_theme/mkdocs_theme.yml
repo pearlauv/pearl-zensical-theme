@@ -1,0 +1,11 @@
+extends: material
+variant: modern
+font: false
+favicon: assets/pearl/mit.png
+features:
+  - navigation.tabs
+  - navigation.sections
+  - navigation.path
+  - navigation.footer
+  - navigation.prefetch
+  - content.code.copy

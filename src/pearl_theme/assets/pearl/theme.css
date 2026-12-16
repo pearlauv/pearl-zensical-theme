@@ -1,0 +1,506 @@
+/* Keep fallback text stable if a font misses its first paint window. */
+@font-face {
+  font-family: Geist;
+  font-weight: 100 900;
+  font-display: optional;
+  src: url("fonts/geist-latin-wght-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: Geist;
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: optional;
+  src: url("fonts/geist-latin-wght-italic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-display: optional;
+  src: url("fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-weight: 500;
+  font-display: optional;
+  src: url("fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2");
+}
+
+:root {
+  --pearl-menu: 52px;
+  --pearl-navy: #071e2a;
+  --pearl-backdrop: rgb(3 19 28 / 91%);
+  --pearl-ink: #092433;
+  --pearl-muted: #506975;
+  --pearl-rule: #d9e4e7;
+  --pearl-teal: #00696d;
+  --pearl-lime: #c0fa69;
+  --pearl-max: 1440px;
+  --md-text-font: Geist;
+  --md-code-font: "IBM Plex Mono";
+  --md-primary-fg-color: var(--pearl-navy);
+  --md-default-fg-color: var(--pearl-ink);
+  --md-typeset-color: #233f4c;
+  --md-typeset-a-color: var(--pearl-teal);
+  --md-accent-fg-color: var(--pearl-teal);
+  --md-accent-fg-color--transparent: #e2f2f0;
+  scroll-padding-top: calc(var(--pearl-menu) + 28px);
+}
+
+@media screen {
+  :root {
+    overflow-y: scroll;
+    scrollbar-gutter: stable;
+  }
+}
+
+body {
+  margin: 0;
+  color: var(--pearl-ink);
+  font: 400 15px/1.5 Geist, system-ui, sans-serif;
+}
+
+body :focus-visible {
+  outline: 3px solid #0ea5ac;
+  outline-offset: 2px;
+}
+
+.pearl-row {
+  max-width: var(--pearl-max);
+  margin: auto;
+}
+
+.pearl-head, .pearl-menu {
+  color: white;
+  background: var(--pearl-navy);
+}
+
+.pearl-head .pearl-row, .pearl-menu .pearl-row {
+  display: flex;
+  align-items: center;
+  padding-inline: min(3.75vw, 54px);
+}
+
+.pearl-head .pearl-row {
+  height: 76px;
+  justify-content: space-between;
+  position: relative;
+}
+
+.pearl-head .pearl-row::after {
+  content: "";
+  height: 1px;
+  position: absolute;
+  inset: auto min(3.75vw, 54px) 0;
+  background: #ffffff29;
+}
+
+.pearl-brand, .pearl-brand > a, .pearl-website {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pearl-brand {
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -.02em;
+  min-width: 0;
+}
+
+.pearl-brand img + b {
+  border-left: 1px solid #ffffff70;
+  padding-left: 12px;
+}
+
+.pearl-brand b { font-size: 23px; line-height: 24px; letter-spacing: -.035em; }
+.pearl-docs { white-space: nowrap; }
+.pearl-divider { color: #85a1af; }
+.pearl-brand [data-pearl-project] {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+.pearl-website { font-weight: 500; gap: 6px; flex: none; }
+.pearl-menu .pearl-website { margin-left: auto; }
+.pearl-website svg { width: 17px; }
+:is(.pearl-website, .pearl-contact a) svg { color: var(--pearl-lime); }
+:is(.pearl-website, .pearl-footer a):is(:hover, :focus-visible) {
+  text-decoration-line: underline;
+  text-decoration-color: white;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+:is(.pearl-website, .pearl-contact a):is(:hover, :focus-visible) {
+  text-decoration-color: var(--pearl-lime);
+}
+
+/* Share the backdrop across Zensical's search shadow root and GLightbox. */
+::part(pearl-search-backdrop), #glightbox-body .goverlay {
+  background-color: var(--pearl-backdrop);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+}
+::part(pearl-search-panel) {
+  background-color: var(--md-default-bg-color);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* Search uses a native dialog; GLightbox waits for animationend to close.
+   Keep gallery navigation and image zoom separate from opening the viewer. */
+@keyframes pearl-panel-in {
+  from { opacity: 0; transform: scale(.97); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes pearl-panel-out {
+  from { opacity: 1; transform: none; }
+  to { opacity: 0; transform: scale(.97); }
+}
+@keyframes pearl-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pearl-fade-out { from { opacity: 1; } to { opacity: 0; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  ::part(pearl-search-dialog), .glightbox-container {
+    --pearl-exit-duration: 150ms;
+    --pearl-panel-motion: pearl-panel-in 200ms ease-out both;
+    --pearl-backdrop-motion: pearl-fade-in 200ms ease-out both;
+  }
+  ::part(pearl-search-dialog):not(:modal), .glightbox-container.glightbox-closing {
+    --pearl-panel-motion: pearl-panel-out var(--pearl-exit-duration) ease-in both;
+    --pearl-backdrop-motion: pearl-fade-out var(--pearl-exit-duration) ease-in both;
+  }
+  ::part(pearl-search-dialog) { transition-duration: var(--pearl-exit-duration); }
+  /* Without overlay transitions, native dialogs disappear before fading out. */
+  @supports not (overlay: auto) {
+    ::part(pearl-search-dialog):not(:modal) {
+      display: flex;
+      visibility: hidden;
+      transition: visibility var(--pearl-exit-duration);
+    }
+  }
+  ::part(pearl-search-panel), ::part(pearl-search-backdrop) { transition: none; }
+  ::part(pearl-search-panel), .glightbox-container :is(.gzoomIn, .gzoomOut) {
+    animation: var(--pearl-panel-motion);
+  }
+  ::part(pearl-search-backdrop), .glightbox-container .goverlay:is(.gfadeIn, .gfadeOut) {
+    animation: var(--pearl-backdrop-motion);
+  }
+}
+
+/* Keep the Zensical trigger and native search dialog. */
+.pearl-head .md-search {
+  display: block;
+  position: static;
+  width: min(39%, 496px);
+  flex: none;
+  margin: 0 0 0 24px;
+  padding: 0;
+}
+
+.pearl-head .md-search__button {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  width: 100%;
+  height: 42px;
+  padding: 8px 12px 8px 16px;
+  border: 1px solid #ffffff40;
+  border-radius: 7px;
+  background: #ffffff14;
+  box-shadow: none;
+  color: #dbe8eb;
+  font: 400 15px/22px Geist, sans-serif;
+}
+
+.pearl-head .md-search__button::before,
+.pearl-head .md-search__button::after { display: none; }
+.pearl-head .md-search__button:hover { background: #ffffff23; }
+.pearl-head .md-search__button svg { flex: none; width: 20px; height: 20px; }
+.pearl-head .md-search__button span {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+.pearl-head kbd {
+  flex: none;
+  border: 1px solid #ffffff60;
+  margin-left: auto;
+  width: 24px;
+  text-align: center;
+  border-radius: 4px;
+  font: 14px/22px "IBM Plex Mono", monospace;
+}
+
+/* The menu must be a sibling of the article and the footer. */
+.md-container { overflow: visible; }
+.pearl-menu { position: sticky; top: 0; z-index: 4; }
+.pearl-menu .pearl-row { height: var(--pearl-menu); gap: 38px; }
+.pearl-open { display: none; }
+.pearl-tabs {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  gap: 38px;
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.pearl-tabs .md-tabs__item {
+  list-style: none;
+  border-bottom: 0;
+  padding: 0;
+  margin: 0;
+  height: 100%;
+  flex-shrink: 0;
+  font-size: 16px;
+}
+
+.pearl-tabs .md-tabs__link {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  opacity: 1;
+  color: #dbe8eb;
+  font-size: inherit;
+  font-weight: 500;
+}
+
+.pearl-tabs .md-tabs__item--active .md-tabs__link,
+.pearl-tabs .md-tabs__link:hover {
+  box-shadow: inset 0 -3px;
+  color: var(--pearl-lime);
+}
+
+.pearl-tabs .md-tabs__link:focus-visible { outline-offset: -3px; }
+
+/* Stretch the rail backgrounds, pin only the navigation inside them. */
+.md-main .md-main__inner {
+  display: grid;
+  grid-template-columns: 21.18% minmax(0, 704px) 21.18%;
+  column-gap: 3%;
+  justify-content: space-between;
+  max-width: var(--pearl-max);
+  margin: 0 auto;
+  min-height: 100%;
+}
+
+.pearl-left, .pearl-right {
+  grid-row: 1;
+  padding-block: 44px 28px;
+}
+
+.pearl-left .pearl-index, .pearl-right .pearl-outline {
+  position: sticky;
+  top: calc(var(--pearl-menu) + 28px);
+  max-height: calc(100dvh - var(--pearl-menu) - 56px);
+  overflow-y: auto;
+}
+
+.pearl-left {
+  grid-column: 1;
+  background: #f8fbfb;
+  padding-inline: min(3vw, 44px) 20px;
+  border-right: 1px solid var(--pearl-rule);
+}
+
+.pearl-right { grid-column: 3; padding-inline: 13px 20px; }
+
+@media (min-width: 1440px) {
+  .pearl-left { position: relative; padding-left: 44px; }
+  .pearl-left::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    right: 100%;
+    width: calc((100vw - var(--pearl-max)) / 2);
+    background: inherit;
+  }
+}
+
+.pearl-path {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 15px;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--pearl-muted);
+}
+
+.pearl-path a { color: var(--pearl-teal); }
+.pearl-label {
+  display: block;
+  font: 500 12px/18px "IBM Plex Mono", monospace;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: var(--pearl-muted);
+}
+
+.pearl-index, .pearl-outline { overflow-wrap: anywhere; }
+.pearl-left .pearl-index { max-width: 232px; }
+.pearl-index ul, .pearl-outline ul { list-style: none; margin: 0; padding: 0; }
+.pearl-index ul ul ul { padding-left: 14px; }
+.pearl-index .pearl-label { margin: 28px 0 8px 14px; }
+.pearl-index > ul > li:first-child > .pearl-label { margin-top: 0; }
+
+.pearl-index a, .pearl-outline a {
+  display: block;
+  padding: 8px 14px;
+}
+
+.pearl-index a {
+  color: #233f4c;
+  border-radius: 6px;
+  line-height: 24px;
+  margin-bottom: 2px;
+}
+
+.pearl-index a:hover, .pearl-outline a:hover { color: var(--pearl-teal); background: #edf5f5; }
+.pearl-index a[aria-current="page"] {
+  color: var(--pearl-teal);
+  font-weight: 600;
+  background: #e2f2f0;
+  position: relative;
+}
+
+.pearl-index a[aria-current="page"]::before {
+  content: "";
+  position: absolute;
+  inset: 7px auto 7px 0;
+  width: 3px;
+  border-radius: 2px;
+  background: currentColor;
+}
+
+.pearl-outline .pearl-label { margin-bottom: 16px; }
+.pearl-outline ul ul { font-size: 14px; padding-left: 12px; }
+.pearl-outline a {
+  color: var(--pearl-muted);
+  border-left: 1px solid var(--pearl-rule);
+  line-height: 22px;
+}
+
+.pearl-outline [aria-current] {
+  color: var(--pearl-teal);
+  font-weight: 600;
+  border-left-color: currentColor;
+  box-shadow: inset 1px 0;
+}
+
+#pearl-drawer {
+  width: min(390px, 100%);
+  height: 100dvh;
+  max-width: 100%;
+  max-height: 100%;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  color: var(--pearl-ink);
+  background: white;
+}
+
+#pearl-drawer::backdrop { background: #061a267a; }
+:root:has(#pearl-drawer[open]) { overflow-y: hidden; }
+#pearl-drawer nav { padding: 24px; }
+#pearl-drawer a { min-height: 44px; }
+#pearl-drawer .pearl-index a { padding-block: 11px; }
+#pearl-drawer .pearl-index a::before { inset-block: 8px; }
+#pearl-drawer .pearl-website {
+  margin: 0 24px 24px;
+  padding: 12px 14px;
+  color: var(--pearl-teal);
+  border-top: 1px solid var(--pearl-rule);
+}
+#pearl-drawer .pearl-website:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
+#pearl-drawer .pearl-website svg { color: inherit; }
+
+.pearl-drawer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--pearl-navy);
+  color: white;
+  padding: 10px 12px 10px 24px;
+  font-size: 18px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.pearl-drawer-bar button, .pearl-open {
+  color: inherit;
+  width: 44px;
+  height: 44px;
+  flex: none;
+}
+
+.pearl-drawer-bar button { display: grid; place-items: center; }
+.pearl-drawer-bar svg { width: 24px; height: 24px; }
+
+/* Flat pages keep the centered article and page outline. */
+@media (min-width: 941px) and (max-width: 1170px) {
+  .md-main .md-main__inner:has(.pearl-left) {
+    grid-template-columns: 25% minmax(0, 704px);
+    padding-right: 4%;
+  }
+  .pearl-left ~ .pearl-right { display: none; }
+  .pearl-left { padding-left: 2vw; }
+}
+
+@media (max-width: 1170px) {
+  .pearl-brand { gap: 8px; font-size: 17px; }
+  .pearl-brand b { font-size: 20px; line-height: 21px; }
+}
+
+@media (max-width: 940px) {
+  :root { --pearl-menu: 48px; }
+  .pearl-head .pearl-row { height: 64px; padding-inline: 24px 12px; }
+  .pearl-brand { max-width: calc(100% - 48px); font-size: 18px; }
+  .pearl-head .md-search {
+    width: auto;
+    margin-left: 4px;
+  }
+  .pearl-head .md-search__button {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    justify-content: center;
+    background: transparent;
+    border: none;
+  }
+  .pearl-head .md-search__button span, .pearl-head kbd,
+  .pearl-left, .pearl-right, .pearl-menu .pearl-website { display: none; }
+  .pearl-menu .pearl-row { padding-inline: 12px 24px; gap: 6px; }
+  .pearl-open { display: grid; place-items: center; }
+  .pearl-open svg { width: 22px; height: 22px; }
+  .pearl-tabs { width: 100%; justify-content: space-between; gap: 18px; }
+  .pearl-tabs .md-tabs__item { font-size: 14px; letter-spacing: -.015em; }
+  .md-main .md-main__inner { display: block; padding: 0 24px; }
+}
+
+@media (max-width: 580px) {
+  .pearl-brand { gap: 7px; }
+  .pearl-brand img { width: 36px; height: auto; }
+  .pearl-brand img + b { padding-left: 8px; }
+  .pearl-brand a { gap: 8px; }
+  .pearl-brand [data-pearl-project] { font-size: 14px; }
+}
+
+@media (max-width: 380px) {
+  .pearl-docs { display: none; }
+  .pearl-menu .pearl-row { padding-inline: 6px 10px; }
+  .pearl-tabs { gap: 14px; }
+  .pearl-tabs .md-tabs__item { font-size: 13px; }
+}

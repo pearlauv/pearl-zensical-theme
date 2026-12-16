@@ -1,0 +1,15 @@
+{% import "partials/tabs-item.html" as tab with context %}
+<nav class="pearl-menu" data-md-component="header" aria-label="Sections">
+  <div class="pearl-row">
+    <button type="button" class="pearl-open" aria-label="Open navigation"
+            aria-haspopup="dialog" aria-controls="pearl-drawer">
+      {% include ".icons/lucide/menu.svg" %}
+    </button>
+    <ul class="pearl-tabs">
+      {% for item in nav.items %}
+        {{ tab.render(item) }}
+      {% endfor %}
+    </ul>
+    {{ website_link() }}
+  </div>
+</nav>

@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% import "partials/language.html" as lang with context %}
+{% from "pearl/assets.html" import assets %}
+{% set pearl = config.extra.pearl or {} %}
+{% set home = nav.homepage.url if nav.homepage else "." %}
+{% set hidden = page.meta.hide if page.meta and page.meta.hide else [] %}
+{% set lightbox = page and page.content and 'class="glightbox"' in page.content %}
+
+{% block fonts %}
+  {% for face in ['geist-latin-wght-normal', 'ibm-plex-mono-latin-400-normal', 'ibm-plex-mono-latin-500-normal'] %}
+    <link rel="preload" as="font" type="font/woff2" crossorigin
+          href="{{ ('assets/pearl/fonts/' ~ face ~ '.woff2') | url }}">
+  {% endfor %}
+  {% for file in assets.styles + (assets.lightbox_styles if lightbox else []) %}
+    <link rel="stylesheet" href="{{ ('assets/pearl/' ~ file) | url }}">
+  {% endfor %}
+{% endblock %}
+
+{% macro website_link(label='website') %}
+  <a class="pearl-website" href="{{ pearl.website | d('https://followpearl.mit.edu/') | e }}">
+    {{ pearl.brand | d('PEARL') | e }} {{ label | e }} {% include ".icons/lucide/arrow-up-right.svg" %}
+  </a>
+{% endmacro %}
+
+{% block header %}
+  {% include "pearl/header.html" %}
+{% endblock %}
+
+{# Keep the tabs outside the masthead, and inside the scrolled container. #}
+{% block tabs %}
+  {% include "pearl/menu.html" %}
+{% endblock %}
+
+{% block site_nav %}
+  {% include "pearl/navigation.html" %}
+{% endblock %}
+
+{# Follow Zensical's tabs-item.html through nested sections to the landing page. #}
+{% macro section_crumb(item, label) %}
+  {% if item.children %}
+    {% if "navigation.indexes" in config.theme.features %}
+      {% set index = item.children | selectattr("is_index") | first %}
+    {% endif %}
+    {{ section_crumb(index or (item.children | first), label) }}
+  {% elif item.url is string and item.url != page.url %}
+    <span aria-hidden="true">›</span> <a href="{{ item.url | url }}">{{ label | e }}</a>
+  {% endif %}
+{% endmacro %}
+
+{% block container %}
+  <div class="md-content" data-md-component="content">
+    {% if "navigation.path" in features and "path" not in hidden %}
+      <nav class="pearl-path" aria-label="Breadcrumb">
+        <span data-pearl-docs-root>Docs</span> <span aria-hidden="true">›</span>
+        <a href="{{ home | url }}">{{ config.site_name | e }}</a>
+        {% for ancestor in page.ancestors | reverse %}
+          {{ section_crumb(ancestor, ancestor.title) }}
+        {% endfor %}
+      </nav>
+    {% endif %}
+    <article class="md-content__inner md-typeset" data-figure-downloads="{{ pearl.figure_downloads | d('overlay') | e }}">
+      <a id="__skip" tabindex="-1"></a>
+      {% if page.content %}
+        <div data-pagefind-body>{{ self.content() }}</div>
+      {% else %}
+        {{ self.content() }}
+      {% endif %}
+    </article>
+    {% if "navigation.footer" in features and "footer" not in hidden %}
+      {% include "pearl/pager.html" %}
+    {% endif %}
+  </div>
+{% endblock %}
+
+{% block footer %}
+  {% include "pearl/footer.html" %}
+{% endblock %}
+
+{% block scripts %}
+  {% if lightbox or (page and page.content and 'class="typst"' in page.content) %}
+    {% include "pearl/figures.html" %}
+  {% endif %}
+  {% if lightbox %}
+    {# Classic scripts must run before Zensical decides whether to fetch GLightbox. #}
+    {% for file in assets.lightbox_scripts %}
+      <script src="{{ ('assets/pearl/' ~ file) | url }}"></script>
+    {% endfor %}
+  {% endif %}
+  {{ super() }}
+  {% set prefetch = "navigation.prefetch" in features and "navigation.instant" not in features and pearl.prefetch is not false %}
+  {% set scripts = assets.prefetch_scripts if prefetch else assets.scripts %}
+  {% for file in scripts %}
+    {% set src = ('assets/pearl/' ~ file) | url %}
+    {% if prefetch and loop.last %}
+      <script type="module" src="{{ src }}" data-pearl-prefetch-root="{{ base_url | e }}/"></script>
+    {% else %}
+      <script type="module" src="{{ src }}"></script>
+    {% endif %}
+  {% endfor %}
+{% endblock %}

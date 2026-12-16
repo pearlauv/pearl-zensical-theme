@@ -1,0 +1,15 @@
+<template id="pearl-figure-actions">
+  <span class="pearl-figure-action pearl-expand" aria-hidden="true" title="Expand image">
+    {% include ".icons/lucide/maximize-2.svg" %}
+  </span>
+  <button class="pearl-figure-action pearl-download" type="button"
+          aria-label="Download diagram" title="Download diagram" aria-expanded="false">
+    {% include ".icons/lucide/download.svg" %}
+  </button>
+  {% if lightbox %}
+    <button class="pearl-zoom gbtn" type="button" aria-label="Zoom in" title="Zoom in">
+      {% include ".icons/lucide/zoom-in.svg" %}
+      {% include ".icons/lucide/zoom-out.svg" %}
+    </button>
+  {% endif %}
+</template>

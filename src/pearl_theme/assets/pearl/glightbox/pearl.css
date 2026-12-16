@@ -1,0 +1,63 @@
+/* Lock only the viewport. A second scroll container on body would unpin
+   the sticky section menu and sidebars behind the viewer. */
+:root.glightbox-open { overflow: hidden; }
+body.glightbox-open { overflow: visible; }
+body.gscrollbar-fixer { margin-right: 0; }
+.glightbox-container .gslide-image {
+  --pearl-image-padding: clamp(12px, 2vw, 24px);
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  padding: var(--pearl-image-padding);
+  background: var(--md-default-bg-color);
+}
+.glightbox-container .gslide-image img {
+  min-width: 0;
+  max-width: 100%;
+  max-height: calc(100dvh - 124px - 2 * var(--pearl-image-padding));
+  object-fit: contain;
+  cursor: zoom-in;
+}
+.glightbox-container .gslide-image.pearl-enlarged {
+  display: block;
+  overflow: auto;
+  overscroll-behavior: contain;
+  max-height: calc(100dvh - 124px);
+}
+.glightbox-container .gslide-image.pearl-enlarged img {
+  width: var(--pearl-zoom-width);
+  max-width: none;
+  max-height: none !important;
+  cursor: grab;
+}
+.glightbox-container .gbtn {
+  display: grid;
+  place-items: center;
+  color: white;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 10px;
+  background: var(--pearl-navy);
+  cursor: pointer;
+}
+.glightbox-container .gbtn.glightbox-button-hidden { display: none; }
+.glightbox-container .gbtn:is(:hover,:focus-visible) {
+  background: var(--pearl-teal);
+  outline: 2px solid var(--pearl-lime);
+}
+.glightbox-container .gbtn:is(.pearl-zoom,.gclose) {
+  position: absolute;
+  z-index: 99999;
+  top: max(10px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+  opacity: 1;
+}
+.glightbox-container .gbtn.pearl-zoom { margin-right: 52px; }
+.glightbox-container .gbtn svg { width: 21px; height: 21px; }
+.pearl-zoom:not(.is-zoomed) svg:last-child,
+.pearl-zoom.is-zoomed svg:first-child { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .glightbox-container * { animation-duration: 1ms !important; transition-duration: 1ms !important; }
+}

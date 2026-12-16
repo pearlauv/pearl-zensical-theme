@@ -1,0 +1,58 @@
+{% macro external(title, href) %}
+  {% if href is not false %}
+    <a href="{{ href | e }}">{{ title | e }} {% include ".icons/lucide/arrow-up-right.svg" %}</a>
+  {% endif %}
+{% endmacro %}
+<footer class="pearl-footer">
+  <div class="pearl-row">
+    {% if pearl.show_mit is not false %}
+      <a href="https://www.mit.edu/" class="pearl-mit">
+        <img src="{{ 'assets/pearl/mit-wordmark.svg' | url }}" width="224" height="52"
+             alt="Massachusetts Institute of Technology">
+      </a>
+    {% endif %}
+    <div class="pearl-lab">
+      <a href="{{ pearl.lab_url | d('https://systems.mit.edu/') | e }}">
+        {{ pearl.lab | d('Engineering Systems Laboratory') | e }}
+      </a>
+      <a href="{{ pearl.department_url | d('https://aeroastro.mit.edu/') | e }}">
+        {{ pearl.department | d('Department of Aeronautics and Astronautics') | e }}
+      </a>
+      {% if pearl.address is not false %}
+        <address>{{ pearl.address | d('77 Massachusetts Avenue, 33-407\nCambridge, MA 02139 USA') | e }}</address>
+      {% endif %}
+    </div>
+    <nav class="pearl-contact" aria-label="Explore {{ pearl.brand | d('PEARL') | e }}">
+      {{ website_link('homepage') }}
+      {{ external('News', pearl.news | d('https://followpearl.mit.edu/field-notes/')) }}
+      {{ external('Publications', pearl.publications | d('https://followpearl.mit.edu/research/#selected-work')) }}
+      {{ external('Data Feed', pearl.feed | d('https://followpearl.mit.edu/live')) }}
+      {{ external('Partner with us', pearl.contact | d('https://followpearl.mit.edu/partners/')) }}
+    </nav>
+    <a class="pearl-top" href="#pearl-top" aria-label="Back to top">{% include ".icons/lucide/arrow-up.svg" %}</a>
+    <div class="pearl-legal">
+      {% set holder = pearl.copyright_holder | d('Massachusetts Institute of Technology' if pearl.show_mit is not false else false) %}
+      {% set start = pearl.copyright_start_year | d(2020) %}
+      <small>
+        {% if config.copyright %}
+          {{ config.copyright }}
+        {% elif holder %}
+          © <span data-pearl-years="{{ start | e }}">{{ start | e }}–present</span> {{ holder | e }}
+        {% else %}
+          {{ config.site_name | e }}
+        {% endif %}
+        {% if pearl.license %}
+          {% if pearl.license_url %}
+            ·&nbsp;<a rel="license" href="{{ pearl.license_url | url | e }}">{{ pearl.license | e }}</a>
+          {% else %}
+            ·&nbsp;{{ pearl.license | e }}
+          {% endif %}
+        {% endif %}
+      </small>
+      {% if config.extra.generator is not false %}
+        <span>Built with <a href="https://zensical.org/">Zensical</a></span>
+      {% endif %}
+      <a href="{{ pearl.accessibility | d('https://accessibility.mit.edu/') | e }}">Accessibility</a>
+    </div>
+  </div>
+</footer>

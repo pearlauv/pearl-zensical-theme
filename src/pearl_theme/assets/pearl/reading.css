@@ -1,0 +1,309 @@
+/* Reading width is independent of the project's navigation depth. */
+.md-main .md-content {
+  grid-column: 2;
+  grid-row: 1;
+  width: 100%;
+  max-width: 704px;
+  margin: 0 auto;
+  padding: 44px 0 72px;
+  min-width: 0;
+}
+
+.md-content .md-content__inner {
+  margin: 0;
+  padding: 0;
+  font-size: 18px;
+  line-height: 30px;
+  letter-spacing: -.0065em;
+  overflow-wrap: anywhere;
+}
+
+.md-content__inner::before, .md-content__inner::after { display: none; }
+.md-content .md-typeset h1, .md-content .md-typeset h2, .md-content .md-typeset h3 {
+  color: var(--pearl-ink);
+  font-weight: 600;
+}
+
+.md-content .md-typeset h1 {
+  font-size: 48px;
+  line-height: 56px;
+  letter-spacing: -.045em;
+  margin: 0 0 15px;
+}
+
+.md-content .md-typeset h2 {
+  font-size: 29px;
+  line-height: 38px;
+  letter-spacing: -.032em;
+  margin: 44px 0 16px;
+}
+
+.md-content .md-typeset h3 { font-size: 22px; letter-spacing: -.02em; }
+.md-typeset [id] { scroll-margin-top: 0; }
+.md-typeset :is(h1, h2, h3, h4, h5, h6) { position: relative; }
+.md-typeset .headerlink {
+  position: absolute;
+  inset: 0 auto auto -22px;
+  margin: 0;
+  width: 20px;
+  font-size: 16px;
+  text-align: center;
+  color: var(--pearl-teal);
+}
+.md-content .md-typeset p { margin: 16px 0; }
+.md-content .md-typeset h1 + p {
+  font-size: 20px;
+  line-height: 31px;
+  color: #123b4d;
+  margin-top: 0;
+}
+
+.md-content .md-typeset a:not(.headerlink) { color: var(--pearl-teal); }
+.md-typeset a:hover { text-decoration: underline; text-underline-offset: .18em; }
+.md-typeset small { font-size: 14px; line-height: 21px; color: var(--pearl-muted); }
+.md-typeset code, .md-typeset pre { font-family: "IBM Plex Mono", monospace; }
+.md-typeset :not(pre) > code {
+  background: transparent;
+  color: var(--pearl-teal);
+  font-weight: 500;
+  padding: 0;
+}
+
+.md-content .md-typeset figure.typst {
+  margin: 24px auto;
+  max-width: 100%;
+  text-align: center;
+  width: fit-content;
+}
+.md-typeset figure.typst img { display: block; max-width: 100%; height: auto; margin: auto; }
+article.md-typeset { counter-reset: pearl-figure; }
+.md-typeset figure > figcaption:not(:empty) {
+  counter-increment: pearl-figure;
+  margin: 12px auto 0;
+  color: inherit;
+  font-size: 14px;
+  font-style: normal;
+  line-height: 21px;
+  text-wrap: balance;
+}
+.md-typeset figure > figcaption:not(:empty)::before {
+  content: "Figure " counter(pearl-figure) ".  ";
+  white-space: pre;
+  font-weight: 700;
+}
+
+.md-typeset figure.typst a[download] {
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 500;
+  font-style: normal;
+  margin: 6px 8px 0;
+}
+
+.md-typeset .highlight {
+  --md-code-bg-color: #0a2432;
+  --md-code-fg-color: #dbe8eb;
+  --md-code-hl-keyword-color: #a9ceff;
+  --md-code-hl-string-color: #c0fa69;
+  --md-code-hl-name-color: #dbe8eb;
+  --md-code-hl-operator-color: #bed3e3;
+  --md-code-hl-punctuation-color: #bbced6;
+  --md-code-hl-comment-color: #a7bec7;
+  --md-code-hl-function-color: #71ddd3;
+  --md-code-hl-constant-color: #b8d4ff;
+  --md-code-hl-special-color: #ffca7e;
+  --md-code-hl-number-color: #ffca7e;
+  --md-code-hl-variable-color: #dbebff;
+  --md-default-fg-color--light: #c1d6dd;
+  --md-default-fg-color--lighter: #9ebfc9;
+  --md-accent-fg-color: #c0fa69;
+  margin: 16px 0;
+  background: var(--md-code-bg-color);
+  border-radius: 9px;
+  font: 14px/23px "IBM Plex Mono", monospace;
+  letter-spacing: normal;
+}
+
+.md-typeset .highlight pre { margin: 0; }
+.md-typeset .highlight pre > code {
+  font-size: inherit;
+  line-height: 23px;
+  border-radius: 9px;
+  padding: 18px 22px;
+}
+
+.md-typeset .highlight .filename {
+  background: none;
+  border: none;
+  border-bottom: 1px solid #ffffff26;
+  color: #dbe8eb;
+  padding: 14px 50px 14px 22px;
+  font: 500 12px/19px "IBM Plex Mono", monospace;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  white-space: normal;
+}
+
+.md-typeset .highlight .md-code__nav {
+  padding: 0;
+  top: 4px;
+  right: 8px;
+  background: var(--md-code-bg-color);
+}
+
+/* Zensical puts copy controls inside pre, below the optional filename. */
+.md-typeset .highlight .filename + pre .md-code__nav {
+  top: -44px;
+  background: transparent;
+}
+
+.md-typeset .highlight .md-code__button {
+  width: 40px;
+  height: 40px;
+  color: #dbe8eb;
+  font-size: 16px;
+}
+
+.md-typeset .highlight .md-code__button:hover { color: var(--pearl-lime); }
+.md-typeset .highlight:not(:has(.filename)) pre:has(.md-code__nav) > code {
+  padding-right: 52px;
+}
+.md-typeset .highlight .nt, .md-typeset .highlight .nb { color: #71ddd3; }
+.md-typeset .highlight .hll { background: #28414c; }
+.md-content .highlight:has(+ p > small:only-child) { margin-bottom: 0; }
+.md-content .md-typeset p:has(> small:only-child) { margin-top: 8px; line-height: 21px; }
+
+.md-content .md-typeset :is(.admonition, details) {
+  --md-admonition-icon--note: var(--md-admonition-icon--info);
+  --callout-inset: 20px;
+  --callout-tone: #00666b;
+  --callout-band: #d5eeeb;
+  color: var(--md-typeset-color);
+  font-size: 16px;
+  line-height: 25px;
+  letter-spacing: -.003em;
+  padding: 0 var(--callout-inset) 16px;
+  margin: 16px 0;
+  border: 0;
+  border-radius: 9px;
+  box-shadow: none;
+  background: #eaf6f5;
+}
+
+.md-content .md-typeset :is(.admonition, details):is(.warning, .caution, .danger, .failure, .bug, .error) {
+  --md-admonition-icon--note: var(--md-admonition-icon--warning);
+  --callout-tone: #8d4d04;
+  --callout-band: #ffeac2;
+  background: #fff5e3;
+}
+
+/* Extend just the title to the edges, keeping Markdown in the padded body. */
+.md-content .md-typeset :is(.admonition-title, details > summary) {
+  margin: 0 calc(-1 * var(--callout-inset));
+  padding: 10px var(--callout-inset);
+  padding-inline-start: calc(var(--callout-inset) + 28px);
+  color: var(--callout-tone);
+  background: var(--callout-band);
+  border: 0;
+  border-radius: 9px 9px 0 0;
+  font-weight: 600;
+  letter-spacing: -.008em;
+}
+
+.md-content .md-typeset :is(.admonition, details) > :is(.admonition-title, summary) + * { margin-top: 12px; }
+.md-content .md-typeset :is(.admonition, details) > :last-child { margin-bottom: 0; }
+.md-content .md-typeset :is(.admonition-title, details > summary)::before,
+.md-content .md-typeset details > summary::after {
+  top: 13px;
+  width: 19px;
+  height: 19px;
+  color: inherit;
+  background: currentColor;
+}
+
+.md-content .md-typeset :is(.admonition-title, details > summary)::before { inset-inline-start: var(--callout-inset); }
+.md-content .md-typeset details > summary::after { inset-inline-end: var(--callout-inset); }
+.md-content .md-typeset details > summary { padding-inline-end: calc(var(--callout-inset) + 28px); }
+.md-content .md-typeset details:not([open]) { padding-bottom: 0; }
+.md-content .md-typeset details:not([open]) > summary { border-radius: 9px; }
+
+.md-content .md-typeset table:not([class]) {
+  display: table;
+  width: 100%;
+  border: 1px solid var(--pearl-rule);
+  border-radius: 8px;
+  font-size: 16px;
+  line-height: 25px;
+}
+
+.md-content .md-typeset table:not([class]) :is(th, td) {
+  padding: 13px 18px;
+  min-width: 0;
+  vertical-align: top;
+  border-color: var(--pearl-rule);
+}
+
+.md-content .md-typeset table:not([class]) th {
+  font-weight: 600;
+  color: var(--pearl-ink);
+  background: #eff5f6;
+}
+
+.md-content .md-typeset table:not([class]) td:first-child { width: 32%; }
+.md-content .md-typeset td:first-child code { white-space: nowrap; }
+.md-content .md-typeset .md-typeset__table {
+  display: block;
+  min-width: 100%;
+  padding: 0;
+}
+.md-content .md-typeset .md-typeset__scrollwrap { overflow-x: auto; margin-inline: 0; }
+
+.pearl-pager {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 44px;
+}
+
+.pearl-pager a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--pearl-teal);
+  font-size: 21px;
+  line-height: 28px;
+  font-weight: 500;
+  letter-spacing: -.02em;
+  padding: 12px 22px;
+  min-height: 108px;
+  border: 1px solid #bccfd3;
+  border-radius: 9px;
+  overflow-wrap: anywhere;
+}
+
+.pearl-pager svg { width: 24px; flex-shrink: 0; }
+.pearl-pager [rel="prev"] { text-align: right; }
+.pearl-pager [rel="next"] { grid-column: -2; }
+.pearl-pager a:hover { border-color: var(--pearl-teal); background: #f8fbfb; }
+.pearl-pager small { margin-bottom: 6px; }
+
+@media (max-width: 940px) {
+  .md-main .md-content { padding: 26px 0 52px; }
+  .md-content .md-content__inner { font-size: 17px; line-height: 28px; }
+  .md-content .md-typeset h1 { font-size: 35px; line-height: 42px; letter-spacing: -.038em; }
+  .md-content .md-typeset h1 + p { font-size: 18px; line-height: 28px; }
+  .md-content .md-typeset h2 { font-size: 25px; line-height: 33px; margin-top: 36px; }
+  .md-typeset .highlight { font-size: 12px; line-height: 20px; }
+  .md-typeset .highlight pre > code { padding: 16px; line-height: 20px; }
+  .md-typeset .highlight .filename { padding-left: 16px; }
+  .md-content .md-typeset :is(.admonition, details) { --callout-inset: 16px; padding-bottom: 14px; }
+  .md-content .md-typeset table:not([class]) { font-size: 14px; line-height: 22px; }
+  .md-content .md-typeset table:not([class]) :is(th, td) { padding: 12px 10px; }
+  .pearl-pager { margin-top: 36px; gap: 12px; }
+  .pearl-pager a { min-height: 88px; font-size: 19px; padding-inline: 19px; }
+}
+
+@media (max-width: 660px) {
+  .pearl-pager { grid-template-columns: minmax(0, 1fr); }
+}

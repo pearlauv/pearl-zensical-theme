@@ -1,0 +1,16 @@
+[project]
+site_name = "Data feed"
+site_description = "A field guide to interpreting PEARL's public telemetry."
+site_url = "https://followpearl.mit.edu/docs/data-feed/"
+nav = [
+  { "Overview" = "index.md" },
+  { "Platform" = [{ "Onboard instruments" = "instruments.md" }] },
+  { "Guides" = [
+    { "Read the data feed" = "guides/read.md" },
+    { "Check sample times" = "guides/time.md" },
+  ] },
+  { "Reference" = [{ "Snapshot fields" = "reference/fields.md" }] },
+]
+
+[project.theme]
+name = "pearl"
