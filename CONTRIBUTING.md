@@ -26,6 +26,16 @@ release PRs `chore(release): vX.Y.Z`.
 A contribution that changes assets must retain the applicable notices and
 respect the MIT marks' terms.
 
+### Merge queue setup
+
+Once the `merge_group` CI trigger is on `main`, a repository administrator can
+require a merge queue in the branch protection rule for `main`. Keep **CI passed**
+as the required check and use **Merge** as the queue's merge method. Start with a
+maximum of one PR per merge group so each `main` update has a single PR merge
+commit. Before relying on the queue for releases, verify that queued release PRs
+are still recognized by the release workflow. Enabling the queue does not itself
+approve a release PR for merging.
+
 ## Release review
 
 Python Semantic Release proposes versions from Conventional Commits. The first
