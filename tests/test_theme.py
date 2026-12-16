@@ -1088,6 +1088,32 @@ features = ["navigation.tabs", "navigation.path", "navigation.indexes"]
         self.page.wait_for_url(self.url + "instruments/**")
         expect(self.page.locator("h1")).to_contain_text("Onboard instruments")
 
+    def test_heading_permalink_follows_text(self):
+        self.open_page("instruments/")
+        heading = self.page.get_by_role("heading", name="GPS receiver", exact=False)
+        permalink = heading.locator(".headerlink")
+        expect(permalink).to_have_css("opacity", "0")
+        heading.hover()
+        expect(permalink).to_have_css("opacity", "0.5")
+        text_end = heading.evaluate("""heading => {
+            const range = document.createRange();
+            range.selectNode(heading.firstChild);
+            return range.getBoundingClientRect().right;
+        }""")
+        self.assertAlmostEqual(self.bounds(permalink)["x"] - text_end, 4, delta=0.5)
+        expect(permalink).to_have_css("color", "rgb(100, 118, 128)")
+        expect(permalink).to_have_css("font-weight", "400")
+        expect(permalink).to_have_css(
+            "font-size", heading.evaluate("el => getComputedStyle(el).fontSize")
+        )
+        permalink.hover()
+        expect(permalink).to_have_css("color", "rgb(80, 105, 117)")
+        expect(permalink).to_have_css("text-decoration-line", "none")
+        permalink.click()
+        expect(self.page).to_have_url(self.url + "instruments/#gps-receiver")
+        self.page.mouse.move(0, 0)
+        expect(permalink).to_have_css("opacity", "0")
+
     def test_two_tone_admonitions(self):
         for path, kind, band, body in [
             ("", "note", "rgb(213, 238, 235)", "rgb(234, 246, 245)"),
