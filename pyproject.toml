@@ -18,6 +18,7 @@ license-files = [
 dependencies = ["zensical>=0.1.6,<0.2"]
 
 [project.urls]
+Documentation = "https://followpearl.mit.edu/docs/zensical-theme/"
 Repository = "https://github.com/pearlauv/pearl-zensical-theme"
 Issues = "https://github.com/pearlauv/pearl-zensical-theme/issues"
 Changelog = "https://github.com/pearlauv/pearl-zensical-theme/blob/main/CHANGELOG.md"
