@@ -55,7 +55,7 @@ with the reviewed notes. Ordinary PRs and manual rehearsals do not publish.
    user authorization, and grant **Contents: read/write** and
    **Pull requests: read/write**, plus GitHub's required read-only Metadata.
    Under the organization's installed apps, select only the repositories
-   the bot should manage, including `pearl-docs-theme`. Do not give it
+   the bot should manage, including `pearl-zensical-theme`. Do not give it
    Workflows, Administration, secrets, or environment permissions.
 2. Restrict the Actions environment `release-pr` to `main`. Set the
    repository variable `RELEASE_APP_CLIENT_ID` to the app's Client ID and
@@ -63,9 +63,9 @@ with the reviewed notes. Ordinary PRs and manual rehearsals do not publish.
    Upload the key directly; never commit it or paste it into chat:
 
    ```sh
-   gh secret set RELEASE_APP_PRIVATE_KEY -R pearlauv/pearl-docs-theme \
+   gh secret set RELEASE_APP_PRIVATE_KEY -R pearlauv/pearl-zensical-theme \
      --env release-pr < /path/to/pearl-release-bot.private-key.pem
-   gh variable set RELEASE_APP_CLIENT_ID -R pearlauv/pearl-docs-theme \
+   gh variable set RELEASE_APP_CLIENT_ID -R pearlauv/pearl-zensical-theme \
      --body 'YOUR_CLIENT_ID'
    ```
 
@@ -77,7 +77,7 @@ with the reviewed notes. Ordinary PRs and manual rehearsals do not publish.
 3. Restrict the `pypi` environment to `main`. Set up a
    [pending PyPI Trusted Publisher](https://docs.pypi.org/trusted-publishers/creating-a-project-through-oidc/)
    for project `pearl-zensical-theme`, owner `pearlauv`, repository
-   `pearl-docs-theme`, workflow `release.yml`, and environment `pypi`. The
+   `pearl-zensical-theme`, workflow `release.yml`, and environment `pypi`. The
    PyPI job uses OIDC; do not store a PyPI token.
 4. Rehearse before enabling publication:
 
