@@ -106,7 +106,7 @@ class ReleaseCandidate(unittest.TestCase):
 
 
 class MergedReleasePullRequest(unittest.TestCase):
-    repository = "pearlauv/pearl-docs-theme"
+    repository = "pearlauv/pearl-zensical-theme"
     commit = "a" * 40
 
     def setUp(self):

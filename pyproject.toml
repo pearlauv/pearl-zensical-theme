@@ -18,9 +18,9 @@ license-files = [
 dependencies = ["zensical>=0.1.6,<0.2"]
 
 [project.urls]
-Repository = "https://github.com/pearlauv/pearl-docs-theme"
-Issues = "https://github.com/pearlauv/pearl-docs-theme/issues"
-Changelog = "https://github.com/pearlauv/pearl-docs-theme/blob/main/CHANGELOG.md"
+Repository = "https://github.com/pearlauv/pearl-zensical-theme"
+Issues = "https://github.com/pearlauv/pearl-zensical-theme/issues"
+Changelog = "https://github.com/pearlauv/pearl-zensical-theme/blob/main/CHANGELOG.md"
 
 [project.scripts]
 pearl-serve = "pearl_preview:main"

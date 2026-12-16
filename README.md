@@ -36,10 +36,11 @@ After the first PyPI release, add the theme to the consuming docset with:
 uv add --group docs pearl-zensical-theme
 ```
 
-To work on the theme in a sibling checkout, run **from that project**:
+To work on the theme in a sibling checkout, run **from that project**.
+Adjust the path if you named your local checkout differently:
 
 ```sh
-uv add --group docs --editable ../pearl-docs-theme
+uv add --group docs --editable ../pearl-zensical-theme
 ```
 
 Use `pearl-serve` for live preview when editing the theme. It forwards
@@ -52,7 +53,7 @@ To test a distribution instead, run `make build` in this repository,
 then in the consumer:
 
 ```sh
-uv add --group docs ../pearl-docs-theme/dist/pearl_zensical_theme-*-py3-none-any.whl
+uv add --group docs ../pearl-zensical-theme/dist/pearl_zensical_theme-*-py3-none-any.whl
 ```
 
 This records a local path for testing. Do not commit that path to a project
