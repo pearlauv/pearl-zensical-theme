@@ -17,8 +17,14 @@ site. PEARL docs-hub deployment will be configured separately.
 
 Follow [`.development.yaml`](.development.yaml) and the pinned
 [Development skill](https://github.com/GaretJax/agent-skills/tree/881e1e258a6ca0f5e7ceaef1314a5f8915b37cf6/skills/development).
-Use topic branches, conventional commits and PRs. A contribution that changes
-assets must retain the applicable notices and respect the MIT marks' terms.
+Use topic branches, Conventional Commits and PRs. Give the PR a conventional
+title, such as `feat(nav): add section links` or `docs: update the guide`.
+GitHub uses it as the default merge commit subject; keep that subject when
+merging. CI checks the title, including when it is edited. The bot titles
+release PRs `chore(release): vX.Y.Z`.
+
+A contribution that changes assets must retain the applicable notices and
+respect the MIT marks' terms.
 
 ## Release review
 
