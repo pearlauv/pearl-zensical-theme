@@ -115,7 +115,12 @@ body :focus-visible {
 }
 
 .pearl-brand b { font-size: 23px; line-height: 24px; letter-spacing: -.035em; }
-.pearl-docs { white-space: nowrap; }
+.pearl-docs {
+  display: flex;
+  align-items: center;
+  gap: inherit;
+  white-space: nowrap;
+}
 .pearl-divider { color: #85a1af; }
 .pearl-brand [data-pearl-project] {
   white-space: nowrap;
