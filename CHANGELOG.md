@@ -2,9 +2,7 @@
 
 <!-- release-notes -->
 
-## Unreleased
-
-### Initial release (0.1.0)
+## v0.1.0
 
 - Add a PEARL-branded Zensical theme for standalone docsets with section tabs,
   chapter navigation, breadcrumbs, and a responsive reading layout.
