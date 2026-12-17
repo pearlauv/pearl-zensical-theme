@@ -40,15 +40,20 @@
 
 .md-content .md-typeset h3 { font-size: 22px; letter-spacing: -.02em; }
 .md-typeset [id] { scroll-margin-top: 0; }
-.md-typeset :is(h1, h2, h3, h4, h5, h6) { position: relative; }
-.md-typeset .headerlink {
-  position: absolute;
-  inset: 0 auto auto -22px;
+[dir] .md-content .md-typeset .headerlink {
   margin: 0;
-  width: 20px;
-  font-size: 16px;
-  text-align: center;
-  color: var(--pearl-teal);
+  margin-inline-start: .2rem;
+  font-size: inherit;
+  font-weight: 400;
+  color: #647680;
+  opacity: 0;
+}
+[dir] .md-content .md-typeset :hover > .headerlink {
+  opacity: .5;
+}
+[dir] .md-content .md-typeset .headerlink:hover {
+  color: var(--pearl-muted);
+  text-decoration: none;
 }
 .md-content .md-typeset p { margin: 16px 0; }
 .md-content .md-typeset h1 + p {
